@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>URL Shortener Microservice</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; }
+    input { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+    button { padding: 10px 18px; }
+    pre { background: #f4f4f4; padding: 14px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>URL Shortener Microservice</h1>
+  <form action="/api/shorturl" method="POST" id="shorturl-form">
+    <label for="url">URL to shorten</label>
+    <input id="url" name="url" type="text" placeholder="https://example.com" required />
+    <button type="submit">Shorten</button>
+  </form>
+  <pre id="result">Submit a valid http(s) URL.</pre>
+  <script>
+    document.getElementById('shorturl-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const body = new URLSearchParams({ url: document.getElementById('url').value });
+      const res = await fetch('/api/shorturl', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+      });
+      const data = await res.json();
+      document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

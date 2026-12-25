@@ -1,0 +1,15 @@
+{
+  "name": "request-header-parser-microservice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "freeCodeCamp Back End Development and APIs project 2: Request Header Parser Microservice",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

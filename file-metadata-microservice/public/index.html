@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>File Metadata Microservice</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    input { display: block; margin: 16px 0; }
+    button { padding: 10px 18px; }
+    pre { background: #f4f4f4; padding: 14px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>File Metadata Microservice</h1>
+  <form action="/api/fileanalyse" method="POST" enctype="multipart/form-data">
+    <input type="file" name="upfile" required />
+    <button type="submit">Upload</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "freecodecamp-back-end-development-and-apis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The five required projects for the freeCodeCamp Back End Development and APIs certification, with automated tests for every user story.",
+  "scripts": {
+    "install:all": "node scripts/install-all.mjs",
+    "test": "node scripts/run-all-tests.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

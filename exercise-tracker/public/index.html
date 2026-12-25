@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exercise Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; }
+    form { border: 1px solid #ddd; padding: 16px; margin: 16px 0; }
+    input { display: block; width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; }
+    button { padding: 8px 16px; }
+    pre { background: #f4f4f4; padding: 14px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Exercise Tracker</h1>
+
+  <form id="user-form">
+    <h2>Create user</h2>
+    <input name="username" placeholder="Username" required />
+    <button type="submit">Create</button>
+  </form>
+
+  <form id="exercise-form">
+    <h2>Add exercise</h2>
+    <input name="_id" placeholder="User _id" required />
+    <input name="description" placeholder="Description" required />
+    <input name="duration" type="number" min="1" placeholder="Duration (minutes)" required />
+    <input name="date" type="date" />
+    <button type="submit">Add</button>
+  </form>
+
+  <form id="logs-form">
+    <h2>Get logs</h2>
+    <input name="_id" placeholder="User _id" required />
+    <input name="from" type="date" />
+    <input name="to" type="date" />
+    <input name="limit" type="number" min="1" placeholder="Limit" />
+    <button type="submit">Get</button>
+  </form>
+
+  <pre id="result">Response will appear here.</pre>
+
+  <script>
+    async function submit(formId, build) {
+      document.getElementById(formId).addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(event.target));
+        const { url, options } = build(data);
+        const res = await fetch(url, options);
+        document.getElementById('result').textContent = JSON.stringify(await res.json(), null, 2);
+      });
+    }
+
+    const formBody = (obj, method) => ({
+      method,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(obj),
+    });
+
+    submit('user-form', d => ({ url: '/api/users', options: formBody({ username: d.username }, 'POST') }));
+    submit('exercise-form', d => ({
+      url: `/api/users/${encodeURIComponent(d._id)}/exercises`,
+      options: formBody({ description: d.description, duration: d.duration, date: d.date }, 'POST'),
+    }));
+    submit('logs-form', d => {
+      const params = new URLSearchParams();
+      for (const key of ['from', 'to', 'limit']) if (d[key]) params.set(key, d[key]);
+      const qs = params.toString();
+      return { url: `/api/users/${encodeURIComponent(d._id)}/logs${qs ? '?' + qs : ''}`, options: {} };
+    });
+  </script>
+</body>
+</html>
